@@ -91,6 +91,11 @@
           image.repart = {
             name = "boot-volume";
 
+            mkfsOptions.erofs = [
+              "-E" "force-inode-compact" # We don't care about timestamps.
+              "-E" "all-fragments,dedupe,fragdedupe=full"
+            ];
+
             partitions = {
               "esp" = {
                 # Install each architecture's UKI as default boot item.
@@ -126,6 +131,7 @@
                   Type = "linux-generic";
                   Label = storeLabel;
                   Format = "erofs";
+                  Compression = "zstd";
                   ReadOnly = "yes";
                   Minimize = "on";
 
