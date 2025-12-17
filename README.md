@@ -22,7 +22,7 @@ As this cross-compiles code for `aarch64` and `riscv64`, which is usually not fo
 $ nom build
 ```
 
-When this process is done, you will
+When this process is done, you will have a disk image in `/result/boot-volume.raw`.
 
 ## How to run the image?
 
